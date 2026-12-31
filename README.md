@@ -7,6 +7,12 @@
   [Portfólio](https://vincent-vangogh.web.app) · [LinkedIn](https://www.linkedin.com/in/vincentaistudios/) · [Dev.to](https://dev.to/vincentaistudios)
 </div>
 
+## Pesquisa de segurança
+
+> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/google/google-original.svg" width="25" height="25" align="middle" alt="Google" /> **Bug Hunter independente · [Google Bug Hunters (VRP)](https://bughunters.google.com/about/rules/google-friends/google-and-alphabet-vulnerability-reward-program-vrp-rules)**
+>
+> Pesquisa de vulnerabilidades, testes em escopos autorizados e divulgação responsável.
+
 ## O que estou construindo
 
 Sou Miranda, fundador da Vincent AI Studios. Desenvolvo ferramentas que conectam inteligência artificial, automação e software multiplataforma. Meu foco é Rust, arquitetura modular e experiências que funcionam no cotidiano.
