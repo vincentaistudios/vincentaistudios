@@ -65,7 +65,7 @@ jobs:
           banner += '<path d="M57 224 H720" stroke="#a67e50" stroke-width="1.5"/>'
           banner += text(57,268,'Código, automação e inteligência artificial.',29)
           banner += text(57,308,'Rust  •  JavaScript  •  TypeScript',25,'#d6b888')
-          banner += text(57,361,'@miranda.env  /  @vincentaistudios',22,'#e6b766')
+          banner += text(57,361,'Software independente  /  Brasil',22,'#e6b766')
           stars=sum(r['stargazers_count'] for r in repos)
           total=sum(languages.values())
           stats=text(52,55,'EM ATIVIDADE  /  GITHUB PÚBLICO',24,'#e6b766','700')
