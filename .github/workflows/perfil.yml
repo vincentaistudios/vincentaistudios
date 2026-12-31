@@ -1,0 +1,99 @@
+name: Atualizar perfil público
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+  push:
+    paths: ['.github/workflows/perfil.yml']
+permissions:
+  contents: write
+concurrency:
+  group: perfil-publico
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar painéis vetoriais
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, collections, datetime, json, os, urllib.request, urllib.parse
+          from pathlib import Path
+          from xml.sax.saxutils import escape
+          user = 'vincentaistudios'
+          def api(path):
+              req = urllib.request.Request('https://api.github.com' + path, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'User-Agent': 'Vincent-Profile'})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return json.load(r)
+          account = api('/users/' + user)
+          repos = []
+          for page in range(1, 21):
+              batch = api(f'/users/{user}/repos?type=owner&per_page=100&page={page}')
+              repos.extend(r for r in batch if not r['private'] and not r['fork'] and r['name'].lower() != user)
+              if len(batch) < 100:
+                  break
+          languages = collections.Counter()
+          for repo in repos:
+              path = '/repos/' + user + '/' + urllib.parse.quote(repo['name'], safe='') + '/languages'
+              languages.update(api(path))
+          avatar_url = account['avatar_url']
+          parsed = urllib.parse.urlparse(avatar_url)
+          if parsed.scheme != 'https' or parsed.hostname != 'avatars.githubusercontent.com':
+              raise ValueError('Origem inesperada da foto')
+          avatar_url = urllib.parse.urlunparse(parsed._replace(query='s=512&v=4'))
+          with urllib.request.urlopen(avatar_url, timeout=20) as r:
+              mime = r.headers.get_content_type()
+              data = r.read(2_000_001)
+          if mime not in {'image/jpeg','image/png','image/webp','image/gif'} or len(data) > 2_000_000:
+              raise ValueError('Foto inválida')
+          img = 'data:' + mime + ';base64,' + base64.b64encode(data).decode('ascii')
+          def svg(content, h, label):
+              return f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 {h}" width="1200" height="{h}" role="img" aria-label="{label}"><defs><linearGradient id="night" x2="1" y2="1"><stop stop-color="#111c2b"/><stop offset="1" stop-color="#17120e"/></linearGradient><clipPath id="portrait"><rect x="888" y="55" width="260" height="260" rx="14"/></clipPath></defs><rect width="1200" height="{h}" rx="18" fill="url(#night)"/><rect x="12" y="12" width="1176" height="{h-24}" rx="13" fill="none" stroke="#bd9153" stroke-opacity=".65"/><g font-family="Arial, Helvetica, sans-serif" fill="#f8f0e2">{content}</g></svg>'
+          def text(x,y,s,size=25,color='#f8f0e2',weight='400'):
+              return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}">{escape(str(s))}</text>'
+          banner = '<path d="M780 25 Q1050 -6 1170 206 M800 38 Q1010 60 1175 300" fill="none" stroke="#b58b4d" opacity=".3" stroke-width="2"/>'
+          banner += '<circle cx="844" cy="88" r="5" fill="#f2c477"><animate attributeName="opacity" values="1;.25;1" dur="5s" repeatCount="indefinite"/></circle>'
+          banner += f'<image x="888" y="55" width="260" height="260" clip-path="url(#portrait)" preserveAspectRatio="xMidYMid slice" xlink:href="{img}"/>'
+          banner += '<rect x="888" y="55" width="260" height="260" rx="14" fill="none" stroke="#d4a96d" stroke-width="2"/>'
+          banner += text(55,64,'ATELIÊ DIGITAL  /  DESENVOLVIMENTO INDEPENDENTE',21,'#e6b766','700')
+          banner += text(53,152,'MIRANDA',76,'#f8f0e2','700')
+          banner += text(57,202,'VINCENT AI STUDIOS',32,'#e6b766','700')
+          banner += '<path d="M57 224 H720" stroke="#a67e50" stroke-width="1.5"/>'
+          banner += text(57,268,'Código, automação e inteligência artificial.',29)
+          banner += text(57,308,'Rust  •  JavaScript  •  TypeScript',25,'#d6b888')
+          banner += text(57,361,'@miranda.env  /  @vincentaistudios',22,'#e6b766')
+          stars=sum(r['stargazers_count'] for r in repos)
+          total=sum(languages.values())
+          stats=text(52,55,'EM ATIVIDADE  /  GITHUB PÚBLICO',24,'#e6b766','700')
+          for x,n,label in [(52,len(repos),'Projetos próprios'),(405,stars,'Estrelas recebidas'),(805,len(languages),'Linguagens usadas')]:
+              stats += text(x,132,n,62,'#f8f0e2','700') + text(x,170,label,25,'#d6b888')
+          stats += '<path d="M52 195 H1148" stroke="#786144"/>'
+          colors=['#d6a36a','#76a6cc','#e6c96c','#a5c7b3']
+          x=52
+          top=languages.most_common(3)
+          remaining=total-sum(n for _,n in top)
+          if remaining: top.append(('Outras',remaining))
+          if total:
+              for i,(name,amount) in enumerate(top):
+                  length=1096*amount/total
+                  stats += f'<rect x="{x:.2f}" y="222" width="{length:.2f}" height="13" fill="{colors[i]}"/>'
+                  x += length
+                  stats += text(52+278*i,273,f'{name[:18]} {amount/total:.0%}',23,colors[i],'700')
+          stats += text(52,323,'Atualizado em '+datetime.datetime.now(datetime.timezone.utc).strftime('%d/%m/%Y')+' UTC • Código público por volume de bytes',18,'#c6c7c8')
+          Path('assets').mkdir(exist_ok=True)
+          Path('assets/banner.svg').write_text(svg(banner,400,'Miranda, Vincent AI Studios'),encoding='utf-8')
+          Path('assets/stats.svg').write_text(svg(stats,350,'Estatísticas públicas de programação'),encoding='utf-8')
+          PY
+      - name: Publicar somente os painéis
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/banner.svg assets/stats.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Atualiza painéis públicos do perfil'
+            git push
+          fi
