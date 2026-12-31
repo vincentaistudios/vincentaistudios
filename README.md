@@ -1,17 +1,26 @@
 <div align="center">
-  <a href="https://github.com/vincentaistudios?tab=repositories">
-    <img src="assets/vincent-ai-banner.png" alt="Miranda — Vincent AI Studios. Desenvolvimento independente, código, automação e inteligência artificial." width="100%" />
-  </a>
+  <a href="https://github.com/vincentaistudios?tab=repositories"><img src="assets/banner.svg" width="100%" alt="Miranda | Vincent AI Studios — código, automação e inteligência artificial" /></a>
+
+  **[Instagram pessoal · @miranda.env](https://www.instagram.com/miranda.env/)** · **[Vincent AI Studios · @vincentaistudios](https://www.instagram.com/vincentaistudios/)**
+
+  [Portfólio](https://vincent-vangogh.web.app) · [LinkedIn](https://www.linkedin.com/in/vincentaistudios/) · [Dev.to](https://dev.to/vincentaistudios)
 </div>
 
-## Sobre
+## O que estou construindo
 
-Sou Miranda, desenvolvedor independente do Vincent AI Studios. Trabalho com Rust, JavaScript e TypeScript, inteligência artificial, automação e aplicações multiplataforma.
+Sou Miranda, fundador da Vincent AI Studios. Desenvolvo ferramentas que conectam inteligência artificial, automação e software multiplataforma. Meu foco é Rust, arquitetura modular e experiências que funcionam no cotidiano.
 
-## Projetos
+| Projeto | Área de atuação |
+| --- | --- |
+| [FioLocal](https://github.com/vincentaistudios/conexao-movel) | Integração entre computador e Android, comunicação local e ferramentas de produtividade. |
+| [Vincent AI Core](https://github.com/vincentaistudios/vincent-ai-core) | Ferramentas e experimentos de inteligência artificial. |
+| [Vincent Visual Engines](https://github.com/vincentaistudios/vincent-visual-engines) | Interfaces e experiências visuais interativas. |
+| [Guia PWA](https://github.com/vincentaistudios/guia-pwa-vincent-studios) | Aplicações web instaláveis e documentação de desenvolvimento. |
 
-- [FioLocal](https://github.com/vincentaistudios/conexao-movel) — integração entre computador e Android.
-- [Vincent AI Core](https://github.com/vincentaistudios/vincent-ai-core) — ferramentas e experimentos de inteligência artificial.
-- [Vincent Visual Engines](https://github.com/vincentaistudios/vincent-visual-engines) — interfaces e experiências visuais interativas.
+## Atividade de desenvolvimento
 
-[Todos os repositórios](https://github.com/vincentaistudios?tab=repositories) · [Portfólio](https://vincent-vangogh.web.app) · [LinkedIn](https://www.linkedin.com/in/vincentaistudios)
+<img src="assets/stats.svg" width="100%" alt="Estatísticas dos projetos públicos, estrelas recebidas e distribuição de linguagens" />
+
+Os painéis são gerados diariamente a partir de dados públicos da API do GitHub, incluindo a foto atual do perfil. A distribuição das linguagens representa o volume de código público, não o tempo de trabalho. [Atualizações automáticas](https://github.com/vincentaistudios/vincentaistudios/actions/workflows/perfil.yml).
+
+[Explorar todos os repositórios](https://github.com/vincentaistudios?tab=repositories)
