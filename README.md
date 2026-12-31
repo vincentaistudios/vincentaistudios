@@ -1,7 +1,8 @@
 <div align="center">
   <a href="https://github.com/vincentaistudios?tab=repositories"><img src="assets/banner.svg" width="100%" alt="Miranda | Vincent AI Studios — código, automação e inteligência artificial" /></a>
-
-  **[Instagram pessoal · @miranda.env](https://www.instagram.com/miranda.env/)** · **[Vincent AI Studios · @vincentaistudios](https://www.instagram.com/vincentaistudios/)**
+  <br />
+  <a href="https://www.instagram.com/miranda.env/"><img src="assets/instagram-pessoal.svg" width="205" alt="Instagram pessoal: @miranda.env" /></a>
+  <a href="https://www.instagram.com/vincentaistudios/"><img src="assets/instagram-studio.svg" width="258" alt="Instagram Vincent AI Studios: @vincentaistudios" /></a>
 
   [Portfólio](https://vincent-vangogh.web.app) · [LinkedIn](https://www.linkedin.com/in/vincentaistudios/) · [Dev.to](https://dev.to/vincentaistudios)
 </div>
